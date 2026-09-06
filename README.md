@@ -6,9 +6,9 @@
 
 One search. Four platforms. Every metric that matters.
 
-[![Version](https://img.shields.io/badge/version-1.35.1-blue?style=flat-square)](CHANGELOG.md)
-[![Tests](https://img.shields.io/badge/tests-557_passing-brightgreen?style=flat-square)](src/lib/__tests__)
-[![Suites](https://img.shields.io/badge/suites-41-blue?style=flat-square)](src/lib/__tests__)
+[![Version](https://img.shields.io/badge/version-1.37.2-blue?style=flat-square)](CHANGELOG.md)
+[![Tests](https://img.shields.io/badge/tests-615_passing-brightgreen?style=flat-square)](src/lib/__tests__)
+[![Suites](https://img.shields.io/badge/suites-44-blue?style=flat-square)](src/lib/__tests__)
 [![Health](https://img.shields.io/badge/health-/api/health-brightgreen?style=flat-square)](src/app/api/health/route.ts)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)](https://nextjs.org)
 [![React](https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react)](https://react.dev)
@@ -23,7 +23,7 @@ One search. Four platforms. Every metric that matters.
 <table>
 <tr>
 <td align="center"><strong>38</strong><br><sub>Components</sub></td>
-<td align="center"><strong>557</strong><br><sub>Tests</sub></td>
+<td align="center"><strong>615</strong><br><sub>Tests</sub></td>
 <td align="center"><strong>7</strong><br><sub>API Routes</sub></td>
 <td align="center"><strong>4</strong><br><sub>Platforms</sub></td>
 <td align="center"><strong>18</strong><br><sub>Curated Songs</sub></td>
@@ -62,6 +62,9 @@ Open [localhost:3000](http://localhost:3000). Works immediately with 18 curated 
 
 ### 🔍 Search & Discover
 Real-time autocomplete with debounced API calls and keyboard navigation. Results appear instantly with album art thumbnails. The home page shows a trending grid of all 18 curated tracks with **genre and era filters** — tap any pill (Pop, R&B, Country, K-Pop, Alt/Indie, Disco/Dance, Funk) or era (2010s, 2020s) to slice the catalog with animated transitions.
+
+### 🕰️ Music Timeline
+Interactive SVG scatter plot mapping every song by release date and Billboard peak chart position. Circle size encodes total Spotify streams; color encodes genre using the shared palette. Hover for rich tooltips, click to navigate. `#1` labels float above chart-toppers, non-hovered dots dim for focus, and the chart scrolls horizontally on mobile. Full keyboard accessibility with ARIA roles.
 
 ### 🎲 Pick for Me (Auto-Select)
 An intelligent auto-discovery button on the home page that analyzes your recently viewed songs and picks the optimal next track to explore. The selection engine maximizes **genre diversity** (unexplored genres get a bonus), avoids repeats, and rewards **new artists** — so if you've been deep in Pop, it'll surface a Country or K-Pop pick. All scoring constants (`PICK_BASE_SCORE`, `PICK_UNEXPLORED_GENRE_BONUS`, etc.) are centralized in `scoring-constants.ts` alongside the recommendation engine's tuning knobs for easy adjustment. The scorer returns both score and reason in a single pass via `scoreCandidate`, and genre lookups use the shared `genreOf` utility from `genre-utils.ts`. When your history is empty, it picks a random high-quality entry point. When you've explored the entire catalog, it resurfaces your least-recently-viewed track. The button features a three-phase animation: idle → spinning disc → album art reveal with reason tag ("New genre: K-Pop", "New artist: Dua Lipa") before navigating. Slight randomness among top-3 candidates keeps repeated picks feeling fresh.
@@ -289,6 +292,7 @@ Data       │
 | **Uniform Error Headers** | All API error responses (400, 404, 422, 429, 500) and the health endpoint include `nosniff` + `X-Frame-Options: DENY` + `no-store` + `Cross-Origin-Resource-Policy: same-origin` via `jsonError()` helper — no unprotected JSON responses anywhere in the stack |
 | **API Response Sanitization** | All external API responses (Spotify, YouTube, Genius) pass through `safeJson()` — a recursive sanitizer that strips `__proto__`, `constructor`, and `prototype` keys from parsed JSON before it enters application logic. Prevents prototype pollution from compromised CDNs, middleboxes, or API responses. Depth-capped at 20 levels to prevent stack overflow from adversarial payloads |
 | **Href Protocol Validation** | All external URLs from API responses pass through `safeHref()` — only `https:` URLs render as clickable links. Blocks `javascript:`, `data:`, and other dangerous protocols that could enable XSS via compromised API data. Non-HTTPS URLs are suppressed entirely (no inert `#` link rendered) |
+| **URL Domain Extraction** | `extractDomainFromUrl()` provides hardened URL parsing with 5 validation layers: type gating, 2 KB length ceiling, ASCII control character rejection (CRLF injection), userinfo stripping (credential-smuggling defense), and protocol allowlisting. Returns typed `DomainResult` or `null` — never throws |
 | **Input Sanitization** | `sanitizeQuery()` strips null bytes (`\x00`) and unicode control characters (C0/C1 ranges U+0000–U+001F, U+007F–U+009F) before HTML/char filtering — prevents string truncation attacks in downstream parsers and log injection |
 | **Permissions Policy** | Locks down 11 browser APIs: camera, microphone, geolocation, payment, USB, Bluetooth, serial, HID, idle detection, screen wake lock, web-share (self only) |
 | **CDN Allowlists** | Remote images restricted to Spotify/YouTube/Genius CDNs; `media-src` locked to `p.scdn.co`; audio URLs validated against origin allowlist |
@@ -310,7 +314,7 @@ src/
 │   ├── compare/page.tsx            # Side-by-side song comparison
 │   ├── artist/[id]/page.tsx        # Artist profile + discography
 │   └── api/                        # 6 routes, all using withRouteHandler middleware
-├── components/                     # 35 single-responsibility UI components
+├── components/                     # 38 single-responsibility UI components
 │   └── PageStates.tsx              # Shared loading/error full-page states
 ├── hooks/
 │   ├── useAsyncData.ts              # Generic useReducer-backed async fetch hook
@@ -329,8 +333,15 @@ src/
 │   ├── toSlug.ts                    # URL-safe slug generator (replaces 3 inline copies)
 │   ├── timeline.ts                  # Synthetic timeline data generator (deduplicated)
 │   ├── safeFetch.ts                 # SSRF-safe fetch with 10s AbortController timeout
+│   ├── apiErrorHandler.ts           # Unified error extraction + context-prefixed logging
+│   ├── score-colors.ts              # Match badge color tiers + SVG ring rendering
+│   ├── scoring-constants.ts         # Centralized scoring weights, bonuses, and thresholds
+│   ├── genre-utils.ts               # Genre lookup resolution from catalog genre IDs
 │   ├── spotify.ts / youtube.ts / genius.ts
-│   └── __tests__/                  # 522 tests across 38 suites
+│   └── __tests__/                  # 615 tests across 44 suites
+├── utils/
+│   ├── parsers.ts                   # Hardened URL domain extraction with 5-layer validation
+│   └── __tests__/                   # 25 parser tests
 └── types/index.ts                  # TypeScript interfaces for all data shapes
 ```
 
@@ -363,7 +374,7 @@ npm test              # Run all tests
 npx vitest --watch    # Watch mode
 ```
 
-**547 tests** across **40 suites** covering:
+**615 tests** across **44 suites** covering:
 
 | Suite | Tests | What's Tested |
 |-------|------:|--------------|
@@ -375,6 +386,7 @@ npx vitest --watch    # Watch mode
 | **comparison** | 12 | Winner analysis, tied metrics, head-to-head stat extraction |
 | **safeFetch** | 19 | SSRF origin allowlist, 10s timeout enforcement, caller signal precedence, malformed URL rejection, prototype pollution sanitization (`sanitizeJson`), recursive key stripping, depth cap enforcement |
 | **safeHref** | 12 | HTTPS passthrough, `javascript:`/`data:`/`vbscript:`/`http:`/`ftp:`/`file:` blocking, undefined/null/empty/malformed |
+| **parsers** | 25 | Domain extraction, protocol allowlisting, credential-smuggling stripping, control char rejection, overlong URL rejection, non-string/null/undefined gating |
 | **diversity pipeline** | 10 | End-to-end integration: artist capping, genre spread, era spread, scoring thresholds |
 | **formatCompact** | 9 | B/M/K thresholds, numeric string parsing, undefined/null/NaN handling, sub-1000 passthrough |
 | **apiHandler** | 26 | Route middleware, rate limit gating, security headers (nosniff/DENY/no-store), thrown value edge cases (null/undefined/object/rejected promise), plain Response support, jsonError status codes, X-Request-ID tracing |
@@ -383,7 +395,7 @@ npx vitest --watch    # Watch mode
 | **useSongData** | 7 | Loading state, parallel fetch, 404/500 handling, network error, catalog-only failure, unmount abort |
 | **RecommendationPrefs** | 6 | Genre bonus, era range bonus, mood preset scoring, invalid mood handling, stacked bonuses, empty prefs |
 | **timeline** | 6 | Invalid date guard, data point shape, 48-month cap, release anchoring, billboard windowing |
-| **toSlug** | 6 | Lowercase/hyphenation, special char stripping, separator collapse, numeric, empty string |
+| **toSlug** | 9 | Lowercase/hyphenation, special char stripping, separator collapse, numeric, empty string, boundary hyphen stripping, whitespace-only, unicode diacritics normalization |
 | **formatDate** | 5 | Locale formatting, unparseable date fallback, custom Intl options, empty string, year-only |
 | **AudioPlayer** | 5 | Play/pause, unmount cleanup, seek behavior |
 | **ComparisonView** | 5 | Side-by-side rendering, winner highlighting, tied metric handling |
@@ -406,6 +418,10 @@ npx vitest --watch    # Watch mode
 | **scoring-constants** | 19 | Structural invariants: mood target ranges, feature weight hierarchy, bonus/penalty sign correctness, diversity weight sum, threshold sanity, pick-engine balance |
 | **middleware** | 20 | Path traversal blocking (percent-encoded sequences, URL-spec normalization), method restriction (405 + Allow header + JSON body), request ID injection (UUID v4, uniqueness), X-Robots-Tag API-only, gate priority ordering |
 | **genre-utils** | 6 | Genre lookup resolution, unknown fallback, case sensitivity, special character genres, type safety |
+| **apiErrorHandler** | 11 | `extractErrorMessage()` on Error instances, subclasses, string/null/undefined/number throws, `apiCatch()` logging with context prefix, typed fallback returns, console.error output verification |
+| **autoSelect.integration** | 13 | Strategy resolution edge cases: missing/undefined/partial strategy params, degenerate catalogs (empty, single candidate, all null Spotify), unmapped genre IDs forcing diverse fallback, `getAutoInsight` state isolation across sequential calls |
+| **PlatformShowdown** | 7 | Empty states, verdict classification, metric label rendering, balanced detection, battle bar proportions |
+| **TasteProfile** | 8 | Empty states (< 2 songs), archetype classification thresholds, genre chip rendering, feature bar accuracy, radar SVG path rendering, non-mock ID handling |
 
 External API clients fully mocked — tests run fast and offline.
 
@@ -415,7 +431,7 @@ External API clients fully mocked — tests run fast and offline.
 
 ```bash
 git checkout -b feature/your-feature
-npm test                    # All 557 tests must pass
+npm test                    # All 615 tests must pass
 npm run lint                # Zero warnings
 npm run build               # Clean production build
 ```
@@ -436,6 +452,10 @@ The codebase follows strict patterns:
 - [x] Listening Context recommendations
 - [x] Impact Score composite scoring
 - [x] Streaming Velocity analysis
+- [x] Music Timeline scatter plot visualization
+- [x] Platform Showdown head-to-head comparison
+- [x] Listening DNA taste profiling
+- [x] Song Fingerprint generative visualization
 - [ ] Billboard chart scraping (historical data beyond mock)
 - [ ] User accounts + saved songs
 - [ ] Real-time trending from Spotify/YouTube APIs

@@ -2,6 +2,62 @@
 
 All notable changes to the Music Time Machine project will be documented in this file.
 
+## [1.37.2] - 2026-04-09
+
+### Fixed
+- **Flash-of-error-state on song page** — `useAsyncData` hook reported `loading: false` during the pre-effect "idle" frame, causing consumers like the song detail page to briefly render "Song not found" before the fetch started. The idle state now correctly maps to `loading: true`, eliminating the single-frame error flash on every song navigation. Added regression test to prevent reintroduction
+
+---
+
+## [1.37.1] - 2026-04-09
+
+### Changed
+- **README accuracy sync** — corrected 8 stale values across the README to match actual codebase state: test count (589→614 in testing section and contributing gate), suite count (43→44), component count (37→38 in project structure), toSlug test count (6→9). Added 4 missing test suites to the testing table (apiErrorHandler, autoSelect.integration, PlatformShowdown, TasteProfile) with accurate test counts and descriptions. Added 4 missing lib files to the project structure (apiErrorHandler.ts, score-colors.ts, scoring-constants.ts, genre-utils.ts). Marked 4 recently shipped features as completed in the roadmap (Music Timeline, Platform Showdown, Listening DNA, Song Fingerprint). Bumped version badge to 1.37.1
+
+---
+
+## [1.37.0] - 2026-04-08
+
+### Added
+- **Music Timeline visualization** — new interactive SVG scatter plot on the home page mapping every song by release date (x-axis) and Billboard peak chart position (y-axis). Circle size encodes total Spotify streams, color encodes genre using the shared palette from GenreConstellation. Hover any dot for a tooltip showing title, artist, genre, peak position, chart weeks, and release year. Click or keyboard-navigate to jump to the song's detail page. Includes genre color legend, `#1` labels for chart-topping hits, glow ring on hover, and graceful dim of non-hovered dots. Horizontally scrollable on mobile with a 620px minimum width. Full ARIA roles and keyboard accessibility
+
+---
+
+## [1.36.4] - 2026-04-07
+
+### Security
+- **URL domain extraction hardening** — added `extractDomainFromUrl()` in `src/utils/parsers.ts` with 5 validation layers: type gating, 2 KB length ceiling, ASCII control character rejection (CRLF injection prevention), userinfo stripping (credential-smuggling/phishing defense), and protocol allowlisting (blocks `javascript:`, `data:`, `ftp:`, `file:` schemes). Returns a typed `DomainResult` or `null` — never throws. 25 test cases covering valid URLs, dangerous protocols, credential injection, control characters, overlong input, and non-string edge cases
+
+---
+
+## [1.36.3] - 2026-04-07
+
+### Fixed
+- **Slug generation bug** — `toSlug()` produced malformed slugs with leading/trailing hyphens when input started or ended with special characters (e.g. `"  !!!Rock!!!  "` → `"-rock-"` instead of `"rock"`). Also added unicode diacritics normalization so accented artist names produce clean ASCII slugs (`"Beyoncé"` → `"beyonce"` instead of `"beyonc-"`). 8 new test cases covering boundary hyphens, whitespace-only input, all-special-char input, and diacritics
+
+---
+
+## [1.36.2] - 2026-04-07
+
+### Changed
+- **README accuracy sync** — corrected 6 stale counts across the README to match actual codebase state: tests (589→581), suites (44→43), components (38→37), project structure annotations (35→37 components, 578→581 tests), contributing test gate (557→581). All numbers now verified against `vitest run` output
+
+---
+
+## [1.36.1] - 2026-04-06
+
+### Added
+- **Auto-select integration tests** — 13 tests covering edge cases in the recommendation engine's auto-strategy resolution. Tests missing/undefined/partial strategy parameters, degenerate catalogs (empty, single candidate, all null spotify), unmapped genre IDs forcing diverse fallback, and getAutoInsight state isolation across sequential calls
+
+---
+
+## [1.36.0] - 2026-04-06
+
+### Changed
+- **Unified API error handling** — extracted 12 duplicated `error instanceof Error ? error.message : "Unknown"` catch patterns across `genius.ts` (4), `spotify.ts` (4), and `youtube.ts` (3) into a shared `apiErrorHandler.ts` module. New `extractErrorMessage()` safely coerces any thrown value to a string, and `apiCatch()` logs with context prefix and returns a typed fallback in one call. Catch blocks across all three API modules are now one-liners. 11 unit tests cover Error instances, subclasses, string throws, null/undefined/number edge cases, and console.error output verification
+
+---
+
 ## [1.35.1] - 2026-04-05
 
 ### Added
