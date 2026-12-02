@@ -1,7 +1,7 @@
 {
 "source": "en.wikipedia.org, List of Billboard Hot 100 number ones of <year>",
 "license": "CC BY-SA 4.0",
-"built": "2026-11-25",
+"built": "2026-12-02",
 "weeks": [
 {
 "date": "1958-08-04",
@@ -17830,6 +17830,11 @@
 },
 {
 "date": "2026-11-28",
+"song": "Choosin' Texas",
+"artist": "Ella Langley"
+},
+{
+"date": "2026-12-05",
 "song": "Choosin' Texas",
 "artist": "Ella Langley"
 }
