@@ -1,6 +1,6 @@
 {
 "source": "iTunes Search API (keyless), matched on title + primary artist",
-"built": "2026-12-09",
+"built": "2026-12-16",
 "resolved": 1196,
 "total": 1200,
 "covers": {
@@ -7220,6 +7220,15 @@
 "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/60/13/63/601363cf-eb4a-b56d-4e2a-439530dc6eca/mzaf_16449289214346897839.plus.aac.p.m4a",
 "itunesId": 1444088298,
 "released": "1974-01-01"
+},
+"Bent|matchbox twenty": {
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/21/11/15/211115cf-3fdf-f389-734a-95c521cf7de3/075678333927.jpg/{w}x{h}bb.jpg",
+"preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a8/89/e3/a889e316-774b-da3b-9b4b-293fe20d9f13/mzaf_16394212499403741194.plus.aac.p.m4a",
+"itunesId": 736479289,
+"released": "2000-04-17",
+"album": "Mad Season",
+"compilation": false,
+"otherVersion": false
 }
 }
 }

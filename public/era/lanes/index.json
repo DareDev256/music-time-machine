@@ -1,21 +1,21 @@
 {
  "license": "CC BY-SA 4.0",
- "built": "2026-12-09",
+ "built": "2026-12-16",
  "lanes": [
   {
    "lane": "rnb_hiphop",
    "label": "Hot R&B/Hip-Hop Songs",
    "from": "1958-01-06",
-   "through": "2026-12-12",
-   "weeks": 3536,
+   "through": "2026-12-19",
+   "weeks": 3537,
    "file": "rnb_hiphop.json"
   },
   {
    "lane": "rap",
    "label": "Hot Rap Songs",
    "from": "1989-03-11",
-   "through": "2026-12-12",
-   "weeks": 1969,
+   "through": "2026-12-19",
+   "weeks": 1970,
    "file": "rap.json"
   },
   {
@@ -30,8 +30,8 @@
    "lane": "rock_alt",
    "label": "Alternative Airplay (Modern Rock Tracks)",
    "from": "1988-09-10",
-   "through": "2026-12-05",
-   "weeks": 1996,
+   "through": "2026-12-19",
+   "weeks": 1998,
    "file": "rock_alt.json"
   },
   {
@@ -54,16 +54,16 @@
    "lane": "uk",
    "label": "UK Singles Chart",
    "from": "1952-11-14",
-   "through": "2026-12-10",
-   "weeks": 3862,
+   "through": "2026-12-17",
+   "weeks": 3863,
    "file": "uk.json"
   },
   {
    "lane": "canada",
    "label": "Canadian Hot 100",
    "from": "2007-03-31",
-   "through": "2026-12-12",
-   "weeks": 1030,
+   "through": "2026-12-19",
+   "weeks": 1031,
    "file": "canada.json"
   }
  ]
