@@ -1,6 +1,6 @@
 {
 "source": "iTunes Search API (keyless), matched on title + primary artist",
-"built": "2026-12-16",
+"built": "2026-12-23",
 "resolved": 1196,
 "total": 1200,
 "covers": {
@@ -7228,6 +7228,33 @@
 "released": "2000-04-17",
 "album": "Mad Season",
 "compilation": false,
+"otherVersion": false
+},
+"Imma Be|Black Eyed Peas": {
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/50/37/da/5037daee-6150-8039-b8df-100a1e720aaa/00602527382760.rgb.jpg/{w}x{h}bb.jpg",
+"preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bc/2b/1b/bc2b1bcf-8de8-db59-df87-d7d2f1739ae4/mzaf_17176085503439612761.plus.aac.p.m4a",
+"itunesId": 1445154093,
+"released": "2010-04-06",
+"album": "Invasion of Imma Be Rocking That Body (Megamix) - EP",
+"compilation": false,
+"otherVersion": true
+},
+"I Gotta Feeling|Black Eyed Peas": {
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/42/fc/47/42fc4794-3c69-8c00-e528-1c7e92b5ac93/09UMGIM13833.rgb.jpg/{w}x{h}bb.jpg",
+"preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/88/5e/6a/885e6adb-f307-d849-a3e0-47280088b5a4/mzaf_12588254824919596992.plus.aac.p.m4a",
+"itunesId": 1440769310,
+"released": "2009-06-03",
+"album": "THE E.N.D. (THE ENERGY NEVER DIES)",
+"compilation": false,
+"otherVersion": false
+},
+"Boom Boom Pow|Black Eyed Peas": {
+"art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/79/5f/e3/795fe3be-f1b7-8fa5-2698-f92f7f194599/10UMGIM29127.rgb.jpg/{w}x{h}bb.jpg",
+"preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3a/da/d9/3adad915-8b13-b947-31a2-bc0967ee2ae7/mzaf_15782935795936941019.plus.aac.p.m4a",
+"itunesId": 1443060256,
+"released": "2009-03-31",
+"album": "The Beginning & The Best of The E.N.D.",
+"compilation": true,
 "otherVersion": false
 }
 }

@@ -1,7 +1,7 @@
 {
 "source": "en.wikipedia.org, List of Billboard Hot 100 number ones of <year>",
 "license": "CC BY-SA 4.0",
-"built": "2026-12-16",
+"built": "2026-12-23",
 "weeks": [
 {
 "date": "1958-08-04",
@@ -13231,132 +13231,132 @@
 {
 "date": "2009-04-18",
 "song": "Boom Boom Pow",
-"artist": "The Black Eyed Peas"
+"artist": "Black Eyed Peas"
 },
 {
 "date": "2009-04-25",
 "song": "Boom Boom Pow",
-"artist": "The Black Eyed Peas"
+"artist": "Black Eyed Peas"
 },
 {
 "date": "2009-05-02",
 "song": "Boom Boom Pow",
-"artist": "The Black Eyed Peas"
+"artist": "Black Eyed Peas"
 },
 {
 "date": "2009-05-09",
 "song": "Boom Boom Pow",
-"artist": "The Black Eyed Peas"
+"artist": "Black Eyed Peas"
 },
 {
 "date": "2009-05-16",
 "song": "Boom Boom Pow",
-"artist": "The Black Eyed Peas"
+"artist": "Black Eyed Peas"
 },
 {
 "date": "2009-05-23",
 "song": "Boom Boom Pow",
-"artist": "The Black Eyed Peas"
+"artist": "Black Eyed Peas"
 },
 {
 "date": "2009-05-30",
 "song": "Boom Boom Pow",
-"artist": "The Black Eyed Peas"
+"artist": "Black Eyed Peas"
 },
 {
 "date": "2009-06-06",
 "song": "Boom Boom Pow",
-"artist": "The Black Eyed Peas"
+"artist": "Black Eyed Peas"
 },
 {
 "date": "2009-06-13",
 "song": "Boom Boom Pow",
-"artist": "The Black Eyed Peas"
+"artist": "Black Eyed Peas"
 },
 {
 "date": "2009-06-20",
 "song": "Boom Boom Pow",
-"artist": "The Black Eyed Peas"
+"artist": "Black Eyed Peas"
 },
 {
 "date": "2009-06-27",
 "song": "Boom Boom Pow",
-"artist": "The Black Eyed Peas"
+"artist": "Black Eyed Peas"
 },
 {
 "date": "2009-07-04",
 "song": "Boom Boom Pow",
-"artist": "The Black Eyed Peas"
+"artist": "Black Eyed Peas"
 },
 {
 "date": "2009-07-11",
 "song": "I Gotta Feeling",
-"artist": "The Black Eyed Peas"
+"artist": "Black Eyed Peas"
 },
 {
 "date": "2009-07-18",
 "song": "I Gotta Feeling",
-"artist": "The Black Eyed Peas"
+"artist": "Black Eyed Peas"
 },
 {
 "date": "2009-07-25",
 "song": "I Gotta Feeling",
-"artist": "The Black Eyed Peas"
+"artist": "Black Eyed Peas"
 },
 {
 "date": "2009-08-01",
 "song": "I Gotta Feeling",
-"artist": "The Black Eyed Peas"
+"artist": "Black Eyed Peas"
 },
 {
 "date": "2009-08-08",
 "song": "I Gotta Feeling",
-"artist": "The Black Eyed Peas"
+"artist": "Black Eyed Peas"
 },
 {
 "date": "2009-08-15",
 "song": "I Gotta Feeling",
-"artist": "The Black Eyed Peas"
+"artist": "Black Eyed Peas"
 },
 {
 "date": "2009-08-22",
 "song": "I Gotta Feeling",
-"artist": "The Black Eyed Peas"
+"artist": "Black Eyed Peas"
 },
 {
 "date": "2009-08-29",
 "song": "I Gotta Feeling",
-"artist": "The Black Eyed Peas"
+"artist": "Black Eyed Peas"
 },
 {
 "date": "2009-09-05",
 "song": "I Gotta Feeling",
-"artist": "The Black Eyed Peas"
+"artist": "Black Eyed Peas"
 },
 {
 "date": "2009-09-12",
 "song": "I Gotta Feeling",
-"artist": "The Black Eyed Peas"
+"artist": "Black Eyed Peas"
 },
 {
 "date": "2009-09-19",
 "song": "I Gotta Feeling",
-"artist": "The Black Eyed Peas"
+"artist": "Black Eyed Peas"
 },
 {
 "date": "2009-09-26",
 "song": "I Gotta Feeling",
-"artist": "The Black Eyed Peas"
+"artist": "Black Eyed Peas"
 },
 {
 "date": "2009-10-03",
 "song": "I Gotta Feeling",
-"artist": "The Black Eyed Peas"
+"artist": "Black Eyed Peas"
 },
 {
 "date": "2009-10-10",
 "song": "I Gotta Feeling",
-"artist": "The Black Eyed Peas"
+"artist": "Black Eyed Peas"
 },
 {
 "date": "2009-10-17",
@@ -13461,12 +13461,12 @@
 {
 "date": "2010-03-06",
 "song": "Imma Be",
-"artist": "The Black Eyed Peas"
+"artist": "Black Eyed Peas"
 },
 {
 "date": "2010-03-13",
 "song": "Imma Be",
-"artist": "The Black Eyed Peas"
+"artist": "Black Eyed Peas"
 },
 {
 "date": "2010-03-20",
@@ -17845,6 +17845,11 @@
 },
 {
 "date": "2026-12-19",
+"song": "All I Want for Christmas Is You",
+"artist": "Mariah Carey"
+},
+{
+"date": "2026-12-26",
 "song": "All I Want for Christmas Is You",
 "artist": "Mariah Carey"
 }
